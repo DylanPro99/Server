@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/**/*.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "public/**/*",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/info",
+      "dest": "/api/index"
+    },
+    {
+      "src": "/api/v1/chat/(orzion-pro|orzion-turbo|orzion-mini)",
+      "dest": "/api/v1/chat/[model]?model=$1"
+    },
+    {
+      "src": "/",
+      "dest": "/public/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/$1"
+    }
+  ],
+  "functions": {
+    "api/**/*.js": {
+      "runtime": "@vercel/node@18",
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization"
+        }
+      ]
+    }
+  ],
+  "env": {
+    "OPENROUTER_API_KEY_1": "@openrouter_api_key_1",
+    "OPENROUTER_API_KEY_2": "@openrouter_api_key_2", 
+    "OPENROUTER_API_KEY_3": "@openrouter_api_key_3",
+    "HTTP_REFERER": "@http_referer",
+    "X_TITLE": "@x_title"
+  }
+}
